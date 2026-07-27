@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.codehaus.izpack</groupId>
   <artifactId>izpack</artifactId>
-  <version>5.2.7-SNAPSHOT</version>
+  <version>5.2.6-argus_jdk21</version>
   <inceptionYear>2001</inceptionYear>
   <packaging>pom</packaging>
   <name>IzPack parent</name>
@@ -29,14 +29,14 @@
 
   <distributionManagement>
     <snapshotRepository>
-      <id>sonatype-nexus-snapshots</id>
-      <name>Sonatype Nexus snapshot repository</name>
-      <url>https://central.sonatype.com/repository/maven-snapshots</url>
+      <id>artifactory-snapshots</id>
+      <name>Artifactory Snapshots</name>
+      <url>http://git:8081/artifactory/libs-snapshot-local</url>
     </snapshotRepository>
     <repository>
-      <id>sonatype-nexus-staging</id>
-      <name>Sonatype Nexus release repository</name>
-      <url>https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2</url>
+      <id>artifactory-releases</id>
+      <name>Artifactory Releases</name>
+      <url>http://git:8081/artifactory/libs-release-local</url>
     </repository>
   </distributionManagement>
 
@@ -566,16 +566,8 @@
         </configuration>
       </plugin>
 
-      <!-- Deployment -->
-      <plugin>
-        <groupId>org.sonatype.central</groupId>
-        <artifactId>central-publishing-maven-plugin</artifactId>
-        <version>0.10.0</version>
-        <extensions>true</extensions>
-        <configuration>
-          <publishingServerId>sonatype-nexus-staging</publishingServerId>
-        </configuration>
-      </plugin>
+      <!-- Sonatype Central publishing plugin removed: it hijacks the deploy
+           lifecycle (extensions=true) and blocked deploy to corporate Artifactory. -->
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
