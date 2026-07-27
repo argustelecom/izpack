@@ -26,6 +26,7 @@ import com.izforge.izpack.api.data.OverrideType;
 import com.izforge.izpack.api.data.PackFile;
 import com.izforge.izpack.util.IoHelper;
 import com.izforge.izpack.util.os.FileQueue;
+import org.apache.commons.compress.java.util.jar.Pack200;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.output.CountingOutputStream;
@@ -34,7 +35,10 @@ import org.mockito.Mockito;
 import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.jar.*;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+import java.util.jar.JarInputStream;
+import java.util.jar.JarOutputStream;
 
 import static org.junit.Assert.*;
 

@@ -98,7 +98,7 @@ import java.io.*;
 import java.net.URL;
 import java.text.ParseException;
 import java.util.*;
-import java.util.jar.Pack200;
+import org.apache.commons.compress.java.util.jar.Pack200;
 import java.util.logging.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
